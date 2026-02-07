@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Supplier Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ================= COLORS ================= */
+:root{
+  --navy:#0B2D4A;
+  --blue:#1F5E8C;
+  --yellow:#F5C400;
+  --dark:#0f172a;
+  --text:#475569;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Inter,system-ui;
+  background:#fff;
+  color:var(--dark);
+}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:90px}
+
+/* ================= NAV ================= */
+nav{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:72px;
+  padding:0 7%;
+  background:rgba(11,45,74,.95);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:1000;
+}
+
+.logo{
+  font-weight:900;
+  color:#fff;
+  font-size:20px;
+}
+.logo span{color:var(--yellow)}
+
+/* DESKTOP MENU */
+.nav-links{
+  display:flex;
+  gap:10px;
+}
+.nav-links a{
+  padding:8px 16px;
+  border-radius:20px;
+  font-size:14px;
+  font-weight:700;
+  color:#fff;
+}
+.nav-links a.active{
+  background:var(--yellow);
+  color:#0b2d4a;
+}
+
+/* ================= CUSTOM MOBILE ICON (GEAR STYLE) ================= */
+.mobile-trigger{
+  display:none;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:2px solid var(--yellow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+.mobile-trigger svg{
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:var(--yellow);
+  stroke-width:2;
+}
+
+/* MOBILE MENU */
+.mobile-menu{
+  position:fixed;
+  inset:0;
+  background:var(--navy);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:26px;
+  transform:translateX(100%);
+  transition:.4s ease;
+  z-index:999;
+}
+.mobile-menu.active{transform:translateX(0)}
+.mobile-menu a{
+  font-size:22px;
+  font-weight:800;
+  color:#fff;
+}
+.mobile-menu a.active{
+  color:var(--yellow);
+}
+
+/* RESPONSIVE NAV */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .mobile-trigger{display:flex}
+}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:100vh;
+  padding:140px 7% 80px;
+  background:
+    linear-gradient(180deg,rgba(11,45,74,.95),rgba(31,94,140,.95)),
+    url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80");
+  background-size:cover;
+  background-position:center;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:60px;
+  align-items:center;
+}
+
+/* LEFT */
+.hero h1{
+  font-size:36px;
+  font-weight:900;
+  color:#fff;
+  line-height:1.15;
+}
+.hero h1 span{
+  display:block;
+  color:var(--yellow);
+  margin-top:10px;
+}
+.hero p{
+  margin:22px 0 36px;
+  font-size:18px;
+  color:#e5e7eb;
+  max-width:520px;
+}
+.hero a{
+  display:inline-block;
+  background:var(--yellow);
+  color:#0b2d4a;
+  font-weight:900;
+  padding:14px 36px;
+  border-radius:10px;
+}
+
+/* RIGHT IMAGE */
+.hero-image{
+  display:flex;
+  justify-content:center;
+}
+.hero-image img{
+  width:100%;
+  max-width:420px;
+  filter:drop-shadow(0 30px 80px rgba(0,0,0,.4));
+}
+
+/* MOBILE HERO */
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .hero p{margin-left:auto;margin-right:auto}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Supplier<span>Intelligence</span></div>
+
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#solution">Solution</a>
+    <a href="#usecases">Use Cases</a>
+    <a href="#founder">Founder</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- CUSTOM GEAR ICON -->
+  <div class="mobile-trigger" id="menuBtn">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/>
+    </svg>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" class="active">Home</a>
+  <a href="#about">About</a>
+  <a href="#solution">Solution</a>
+  <a href="#usecases">Use Cases</a>
+  <a href="#founder">Founder</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <h1>
+      Supplier Risk Doesn’t Happen Overnight
+      <span>It Builds Silently Before It Disrupts Operations</span>
+    </h1>
+    <p>
+      <strong>Supplier Intelligence</strong> detects behavioural risk early,
+      helping teams act before quality, delivery, or compliance fails.
+    </p>
+    <a href="#contact">Request a Demo</a>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://cdn-icons-png.flaticon.com/512/2906/2906274.png" alt="Supplier Intelligence">
+  </div>
+</section>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.onclick = () => mobileMenu.classList.toggle("active");
+
+document.querySelectorAll(".mobile-menu a").forEach(link=>{
+  link.onclick = () => mobileMenu.classList.remove("active");
+});
+</script>
+
+</body>
+</html>
+<!-- ================= ABOUT : SUPPLIER INTELLIGENCE ================= -->
+<section class="about-pro" id="about">
+
+  <!-- soft background texture -->
+  <div class="about-noise"></div>
+
+  <!-- side accent -->
+  <span class="about-accent"></span>
+
+  <div class="about-wrap">
+
+    <span class="about-eyebrow"><strong>ABOUT SUPPLIER INTELLIGENCE</strong></span>
+
+    <h2 class="about-heading">
+      Built To <strong>See Supplier Risk Early</strong>
+      <span class="about-underline"></span>
+      <span class="about-sub">
+        Before It Reaches Quality, Delivery, Or Compliance
+      </span>
+    </h2>
+
+    <p class="about-lead">
+      <strong>Supplier Intelligence</strong> is a focused SaaS platform built for
+      organisations that depend on supplier reliability but lack
+      early visibility into emerging risk.
+    </p>
+
+    <span class="about-divider">WHY IT EXISTS</span>
+
+    <p class="about-text">
+      Traditional supplier tools explain <strong>what already failed</strong>.
+      Supplier Intelligence focuses on <strong>what is starting to drift</strong>,
+      long before KPIs, audits, or SLAs are breached.
+    </p>
+
+    <span class="about-divider">HOW IT THINKS</span>
+
+    <p class="about-text">
+      By correlating complaints, delivery patterns, quality deviations,
+      and behavioural signals, the platform surfaces
+      <strong>early-warning insights that teams can trust and act on</strong>.
+    </p>
+
+    <!-- SIGNAL STRIP -->
+    <div class="about-signals">
+
+      <div class="signal-line">
+        <span></span>
+        <p><strong>Early-warning over lagging metrics</strong></p>
+      </div>
+
+      <div class="signal-line">
+        <span></span>
+        <p><strong>Explainable insights, not black boxes</strong></p>
+      </div>
+
+      <div class="signal-line">
+        <span></span>
+        <p><strong>Risk mapped across suppliers and products</strong></p>
+      </div>
+
+      <div class="signal-line">
+        <span></span>
+        <p><strong>Governance-ready corrective workflows</strong></p>
+      </div>
+
+      <div class="signal-line">
+        <span></span>
+        <p><strong>Built for SMEs, not enterprise friction</strong></p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* ================= ABOUT – PRO PLUS ================= */
+
+.about-pro{
+  position:relative;
+  padding:96px 7% 104px;
+  background:#ffffff;
+  overflow:hidden;
+}
+
+/* subtle noise */
+.about-noise{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  opacity:.15;
+  pointer-events:none;
+}
+
+/* yellow side accent */
+.about-accent{
+  position:absolute;
+  left:0;
+  top:140px;
+  width:4px;
+  height:180px;
+  background:var(--yellow);
+}
+
+/* wrapper */
+.about-wrap{
+  max-width:980px;
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+}
+
+/* eyebrow */
+.about-eyebrow{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--blue);
+  margin-bottom:14px;
+  display:inline-block;
+}
+
+/* heading */
+.about-heading{
+  font-size:44px;
+  font-weight:900;
+  line-height:1.15;
+  color:var(--dark);
+  margin-bottom:22px;
+  position:relative;
+}
+
+.about-sub{
+  display:block;
+  font-size:24px;
+  font-weight:800;
+  color:var(--yellow);
+  margin-top:8px;
+}
+
+/* travelling underline */
+.about-underline{
+  display:block;
+  width:90px;
+  height:3px;
+  margin:10px 0 6px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    var(--yellow),
+    transparent
+  );
+  animation:slide 3s infinite linear;
+}
+
+@keyframes slide{
+  from{ transform:translateX(-30px); }
+  to{ transform:translateX(30px); }
+}
+
+/* lead */
+.about-lead{
+  font-size:18.5px;
+  line-height:1.7;
+  color:var(--dark);
+  margin-bottom:20px;
+}
+
+/* divider labels */
+.about-divider{
+  display:inline-block;
+  margin:14px 0 10px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.6px;
+  color:var(--blue);
+  opacity:.8;
+}
+
+/* text */
+.about-text{
+  font-size:16.8px;
+  line-height:1.65;
+  color:var(--text);
+  margin-bottom:14px;
+}
+
+/* ================= SIGNAL STRIP ================= */
+
+.about-signals{
+  margin-top:32px;
+  border-left:2px solid rgba(31,94,140,0.3);
+  padding-left:26px;
+  position:relative;
+}
+
+/* animated vertical glow */
+.about-signals::before{
+  content:"";
+  position:absolute;
+  left:-2px;
+  top:0;
+  width:2px;
+  height:100%;
+  background:linear-gradient(
+    180deg,
+    transparent,
+    var(--yellow),
+    transparent
+  );
+  animation:glowMove 4s infinite linear;
+}
+
+@keyframes glowMove{
+  from{ transform:translateY(-40%); }
+  to{ transform:translateY(40%); }
+}
+
+.signal-line{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:14px;
+}
+
+/* glowing dot */
+.signal-line span{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--yellow);
+  box-shadow:0 0 14px rgba(245,196,0,0.9);
+}
+
+.signal-line p{
+  font-size:15.8px;
+  color:var(--dark);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+
+  .about-pro{
+    padding:78px 6% 88px;
+  }
+
+  .about-accent{
+    display:none;
+  }
+
+  .about-heading{
+    font-size:34px;
+  }
+
+  .about-sub{
+    font-size:20px;
+  }
+
+  .about-lead{
+    font-size:17px;
+  }
+
+  .about-text{
+    font-size:16px;
+  }
+}
+</style>
+
+<script>
+/* soft entrance */
+const about = document.querySelector('.about-wrap');
+about.style.opacity = 0;
+about.style.transform = 'translateY(18px)';
+about.style.transition = '0.6s ease';
+
+window.addEventListener('scroll',()=>{
+  const top = about.getBoundingClientRect().top;
+  if(top < window.innerHeight - 120){
+    about.style.opacity = 1;
+    about.style.transform = 'translateY(0)';
+  }
+});
+</script>
+<!-- ================= PRO PROBLEM SECTION ================= -->
+<section class="problem-ultra" id="problem">
+
+  <!-- Decorative grid -->
+  <div class="grid-overlay"></div>
+
+  <div class="problem-wrap">
+
+    <span class="problem-eyebrow"><strong>THE PROBLEM</strong></span>
+
+    <h2 class="problem-heading">
+      Supplier Risk Doesn’t Start With Failure
+      <span class="problem-sub">
+        It Grows Quietly Until It Hits Operations
+      </span>
+    </h2>
+
+    <p class="problem-intro">
+      <strong>
+        Most teams believe supplier risk is sudden.
+        In reality, it builds slowly through ignored signals
+        across quality, delivery, and compliance.
+      </strong>
+    </p>
+
+    <!-- STORYLINE -->
+    <div class="risk-story">
+
+      <!-- STEP 1 -->
+      <div class="risk-node">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+
+        <div class="node-orbit"></div>
+        <div class="node-core"></div>
+
+        <h4>Signals Appear Early</h4>
+        <p>
+          <strong>
+            Small deviations begin —
+            delayed responses, minor quality variance,
+            early delivery instability.
+          </strong>
+        </p>
+      </div>
+
+      <div class="risk-connector"></div>
+
+      <!-- STEP 2 -->
+      <div class="risk-node">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+
+        <div class="node-orbit"></div>
+        <div class="node-core"></div>
+
+        <h4>Blind Spots Persist</h4>
+        <p>
+          <strong>
+            Traditional dashboards rely on lagging KPIs.
+            Risk stays invisible until audits,
+            SLAs, or compliance thresholds fail.
+          </strong>
+        </p>
+      </div>
+
+      <div class="risk-connector"></div>
+
+      <!-- STEP 3 -->
+      <div class="risk-node danger">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+
+        <div class="node-orbit"></div>
+        <div class="node-core"></div>
+
+        <h4>Operational Impact</h4>
+        <p>
+          <strong>
+            Teams enter reactive mode —
+            penalties, rework, customer dissatisfaction,
+            and reputational damage follow.
+          </strong>
+        </p>
+      </div>
+
+    </div>
+
+    <p class="problem-final">
+      Supplier risk is not random.<br>
+      <strong>It compounds quietly until it disrupts everything.</strong>
+    </p>
+
+  </div>
+</section>
+
+<style>
+/* ================= BASE ================= */
+.problem-ultra{
+  position:relative;
+  background:var(--bg);
+  padding:140px 7%;
+  overflow:hidden;
+}
+
+/* Grid texture */
+.grid-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  opacity:0.25;
+}
+
+/* Wrapper */
+.problem-wrap{
+  position:relative;
+  max-width:1200px;
+  margin:0 auto;
+  text-align:center;
+}
+
+/* Eyebrow */
+.problem-eyebrow{
+  display:inline-block;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:#1F5E8C;
+  margin-bottom:14px;
+}
+
+/* Heading (WHY / USE CASE STYLE) */
+.problem-heading{
+  font-size:38px;
+  font-weight:900;
+  line-height:1.15;
+  color:#000000;
+}
+
+.problem-sub{
+  display:block;
+  font-size:24px;
+  font-weight:700;
+  color:var(--yellow);
+  margin-top:10px;
+}
+
+/* Intro */
+.problem-intro{
+  font-size:17px;
+  line-height:1.65;
+  max-width:820px;
+  margin:26px auto 80px;
+  color:var(--text);
+}
+
+/* ================= STORY ================= */
+.risk-story{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr;
+  align-items:stretch;
+  gap:42px;
+  margin-bottom:80px;
+}
+
+/* CARD */
+.risk-node{
+  position:relative;
+  background:#ffffff;
+  padding:52px 34px 44px;
+  border-radius:20px;
+  border:2px solid #000;
+  min-height:300px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+
+  transition:transform .3s ease;
+}
+
+/* Subtle hover only */
+@media (hover:hover){
+  .risk-node:hover{
+    transform:translateY(-6px);
+  }
+}
+
+/* Corners */
+.corner{
+  position:absolute;
+  width:16px;
+  height:16px;
+  border:3px solid var(--yellow);
+}
+.corner.tl{ top:14px; left:14px; border-right:none; border-bottom:none; }
+.corner.tr{ top:14px; right:14px; border-left:none; border-bottom:none; }
+
+/* Node */
+.node-core{
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--yellow);
+  border:3px solid #000;
+}
+.node-orbit{
+  position:absolute;
+  top:-28px;
+  left:50%;
+  transform:translateX(-50%);
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:2px dashed rgba(245,196,0,0.5);
+  animation:spin 16s linear infinite;
+}
+
+/* Text */
+.risk-node h4{
+  font-size:13px;
+  font-weight:900;
+  margin-bottom:16px;
+}
+.risk-node p{
+  font-size:16px;
+  line-height:1.65;
+  color:var(--text);
+}
+
+/* Connector */
+.risk-connector{
+  width:90px;
+  height:1px;
+  margin-top:110px;
+  background:linear-gradient(90deg, transparent, var(--yellow), transparent);
+}
+
+/* Spin */
+@keyframes spin{
+  from{ transform:translateX(-50%) rotate(0deg); }
+  to{ transform:translateX(-50%) rotate(360deg); }
+}
+
+/* Closing line */
+.problem-final{
+  font-size:20px;
+  color:var(--dark);
+}
+.problem-final strong{
+  color:var(--yellow);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .problem-heading{ font-size:36px; }
+  .problem-sub{ font-size:20px; }
+
+  .risk-story{
+    grid-template-columns:1fr;
+  }
+
+  .risk-connector{
+    width:2px;
+    height:50px;
+    margin:0 auto;
+    background:linear-gradient(180deg, transparent, var(--yellow), transparent);
+  }
+}
+</style>
+
+<script>
+/* Subtle stagger entrance */
+document.querySelectorAll('.risk-node').forEach((card,i)=>{
+  card.style.opacity = "0";
+  card.style.transform = "translateY(16px)";
+  setTimeout(()=>{
+    card.style.transition = "all .5s ease";
+    card.style.opacity = "1";
+    card.style.transform = "translateY(0)";
+  }, i * 160);
+});
+</script>
+
+<!-- ================= SOLUTIONS SECTION ================= -->
+<section class="solution-pro" id="solution">
+
+  <!-- ambient lines -->
+  <div class="solution-lines"></div>
+
+  <div class="solution-wrap">
+
+    <span class="solution-tag"><strong>THE SOLUTION</strong></span>
+
+    <h2 class="solution-heading">
+      <span class="small-title">From Weak Signals</span><br>
+      <span class="big-title">To Controlled Supplier Action</span>
+    </h2>
+
+    <p class="solution-intro">
+      <strong>
+        Supplier Intelligence converts fragmented operational data into
+        explainable early warnings and governed actions — before disruption,
+        penalties, or failures occur.
+      </strong>
+    </p>
+
+    <!-- FLOW -->
+    <div class="solution-flow">
+
+      <!-- STEP 1 -->
+      <div class="flow-step">
+        <div class="flow-circle">01</div>
+        <h4>Behaviour Signals</h4>
+        <p>
+          <strong>
+            Monitor delivery drift, quality variance, return spikes,
+            and emerging complaint patterns in real time.
+          </strong>
+        </p>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- STEP 2 -->
+      <div class="flow-step">
+        <div class="flow-circle">02</div>
+        <h4>Signal Intelligence</h4>
+        <p>
+          <strong>
+            Multi-signal analysis links suppliers, SKUs, batches,
+            logistics lanes, and customer feedback.
+          </strong>
+        </p>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- STEP 3 -->
+      <div class="flow-step highlight">
+        <div class="flow-circle">03</div>
+        <h4>Early Warning</h4>
+        <p>
+          <strong>
+            Detect accelerating risk before KPIs break
+            using explainable, evidence-backed alerts.
+          </strong>
+        </p>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- STEP 4 -->
+      <div class="flow-step">
+        <div class="flow-circle">04</div>
+        <h4>Governed Action</h4>
+        <p>
+          <strong>
+            Trigger audits, CAPAs, containment,
+            or alternate sourcing using policy-driven workflows.
+          </strong>
+        </p>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- STEP 5 -->
+      <div class="flow-step">
+        <div class="flow-circle">05</div>
+        <h4>Operational Control</h4>
+        <p>
+          <strong>
+            Track corrective effectiveness, supplier response,
+            and compliance closure across the network.
+          </strong>
+        </p>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- STEP 6 -->
+      <div class="flow-step outcome">
+        <div class="flow-circle">06</div>
+        <h4>Resilient Outcomes</h4>
+        <p>
+          <strong>
+            Fewer defects, fewer disruptions,
+            stronger suppliers, and measurable ROI.
+          </strong>
+        </p>
+      </div>
+
+    </div>
+
+    <p class="solution-footer">
+      <strong>
+        This is not reporting.<br>
+        It is early-warning intelligence with execution built in.
+      </strong>
+    </p>
+
+  </div>
+</section>
+
+<style>
+/* ================= BASE ================= */
+.solution-pro{
+  position:relative;
+  background:var(--bg);
+  padding:160px 7%;
+  overflow:hidden;
+}
+
+/* decorative lines */
+.solution-lines{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg, rgba(245,196,0,0.08) 1px, transparent 1px),
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size:140px 80px;
+  opacity:.3;
+}
+
+/* wrapper */
+.solution-wrap{
+  position:relative;
+  max-width:1400px;
+  margin:0 auto;
+  text-align:center;
+  z-index:2;
+}
+
+/* heading */
+.solution-tag{
+  letter-spacing:2px;
+  font-size:13px;
+  color:var(--blue);
+}
+
+.small-title{
+  font-size:38px;
+  font-weight:700;
+  color:#000000;
+}
+.big-title{
+  font-size:27px;
+  font-weight:900;
+  color:var(--yellow);
+}
+
+.solution-intro{
+  max-width:880px;
+  margin:0 auto 90px;
+  font-size:19px;
+  line-height:1.8;
+}
+
+/* ================= FLOW ================= */
+.solution-flow{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+/* step */
+.flow-step{
+  width:260px;
+  min-height:260px;
+  background:#fff;
+  border:2px solid #000;
+  border-radius:26px;
+  padding:38px 26px 32px;
+  position:relative;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(245,196,0,0.2),
+    0 22px 60px rgba(2,6,23,0.14);
+
+  transition:.4s ease;
+}
+
+/* number circle */
+.flow-circle{
+  width:54px;
+  height:54px;
+  margin:0 auto 22px;
+  border-radius:50%;
+  background:var(--yellow);
+  border:3px solid #000;
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 26px rgba(245,196,0,.9);
+}
+
+/* titles */
+.flow-step h4{
+  font-size:14px;
+  font-weight:900;
+  margin-bottom:16px;
+}
+.flow-step p{
+  font-size:15.8px;
+  line-height:1.65;
+}
+
+/* arrows */
+.flow-arrow{
+  font-size:30px;
+  color:var(--yellow);
+  margin-top:120px;
+}
+
+
+
+/* hover */
+@media (hover:hover){
+  .flow-step:hover{
+    transform:translateY(-14px);
+  }
+}
+
+/* footer */
+.solution-footer{
+  margin-top:90px;
+  font-size:22px;
+  color:var(--blue);
+  text-shadow:0 0 16px rgba(245,196,0,.4);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .big-title{ font-size:38px; }
+  .solution-flow{
+    flex-direction:column;
+    gap:36px;
+  }
+  .flow-arrow{
+    transform:rotate(90deg);
+    margin:0 auto;
+  }
+}
+</style>
+
+<script>
+/* entrance animation */
+document.querySelectorAll('.flow-step').forEach((step,i)=>{
+  step.style.animation = `fadeUp .6s ease forwards ${i*0.15}s`;
+});
+</script>
+
+</script>
+<!-- ================= WHY : CENTER FLOW MODEL ================= -->
+<section class="why-one" id="why">
+
+  <div class="why-one-inner">
+
+    <span class="why-one-tag"><strong>WHY SUPPLIER INTELLIGENCE</strong></span>
+
+    <h2 class="why-one-title">
+      <strong>Supplier Risk Is Not Random</strong><br>
+      <span class="why-one-highlight">It Follows a Pattern</span>
+       </h2>
+    <div class="why-signal-line">
+  <span></span>
+</div>
+
+    <div class="why-one-flow">
+
+      <h3>
+        <strong>Most organisations manage suppliers reactively</strong>
+      </h3>
+      <p>
+        <strong>
+          Supplier issues are usually addressed after
+          quality failures, delivery delays, or audit findings.
+          By the time teams respond, the impact is already visible.
+        </strong>
+      </p>
+
+      <div class="why-divider"></div>
+
+      <h3>
+        <strong>But supplier behaviour changes long before KPIs fail</strong>
+      </h3>
+      <p>
+        <strong>
+          Small operational shifts, communication gaps,
+          and consistency issues begin quietly.
+          These early signals are rarely tracked or connected.
+        </strong>
+      </p>
+
+      <div class="why-divider"></div>
+
+      <h3>
+        <strong>Supplier Intelligence exists to see risk earlier</strong>
+      </h3>
+      <p>
+        <strong>
+          By continuously analysing supplier behaviour,
+          Supplier Intelligence identifies risk patterns early
+          and enables preventive action before disruption occurs.
+        </strong>
+      </p>
+
+    </div>
+    
+
+    <p class="why-one-close">
+      <strong>
+        The goal is simple:<br>
+        Move from <span class="why-one-highlight">late reaction</span>
+        to <span class="why-one-highlight">early control</span>.
+      </strong>
+    </p>
+
+  </div>
+
+</section>
+
+<style>
+/* ================= WHY ONE – CENTER MODEL ================= */
+.why-signal-line{
+  width:160px;
+  height:3px;
+  margin:26px auto 46px;
+  background:rgba(245,196,0,0.25);
+  position:relative;
+  overflow:hidden;
+  border-radius:6px;
+}
+
+.why-signal-line span{
+  position:absolute;
+  left:-40%;
+  top:0;
+  width:40%;
+  height:100%;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    var(--yellow),
+    transparent
+  );
+  animation:signalMove 2.8s infinite ease-in-out;
+}
+
+@keyframes signalMove{
+  0%{ left:-40%; }
+  50%{ left:100%; }
+  100%{ left:100%; }
+}
+.why-one{
+  padding:110px 7%;
+  background:#ffffff;
+}
+
+.why-one-inner{
+  max-width:860px;
+  margin:0 auto;
+  text-align:center; /* 🔑 CENTER EVERYTHING */
+}
+
+/* TAG */
+.why-one-tag{
+  display:inline-block;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--blue);
+  margin-bottom:16px;
+}
+
+/* TITLE */
+.why-one-title{
+  font-size:40px;
+  font-weight:900;
+  line-height:1.15;
+  color:var(--dark);
+  margin-bottom:52px;
+}
+
+.why-one-highlight{
+  color:var(--yellow);
+}
+
+/* FLOW */
+.why-one-flow h3{
+  font-size:18px;
+  font-weight:900;
+  color:var(--yellow);
+  margin-bottom:12px;
+}
+
+.why-one-flow p{
+  font-size:17px;
+  line-height:1.75;
+  color:var(--text);
+  max-width:760px;
+  margin:0 auto;
+}
+
+/* DIVIDER */
+.why-divider{
+  width:80px;
+  height:3px;
+  margin:36px auto;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    var(--yellow),
+    transparent
+  );
+}
+
+/* CLOSING */
+.why-one-close{
+  margin-top:56px;
+  font-size:18.5px;
+  color:var(--dark);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+
+  .why-one{
+    padding:90px 6%;
+  }
+
+  .why-one-title{
+    font-size:32px;
+  }
+
+  .why-one-flow h3{
+    font-size:17px;
+  }
+
+  .why-one-flow p{
+    font-size:16px;
+  }
+
+}
+</style>
+
+<script>
+console.log("Why section – center-aligned premium model loaded");
+</script>
+<!-- ================= USE CASES : SPLIT NARRATIVE ================= -->
+<section class="usecases-split" id="usecases">
+
+  <div class="usecases-inner">
+
+    <!-- HEADER -->
+    <span class="usecases-tag"><strong>USE CASES</strong></span>
+
+    <h2 class="usecases-title">
+      <strong>How Teams Use</strong><br>
+      <strong class="highlight">Supplier Intelligence in Practice</strong>
+    </h2>
+
+    <!-- USE CASE ROW 1 -->
+    <div class="usecase-row">
+      <div class="usecase-left">
+        <h3 class="usecase-title"><strong>Procurement & Supplier Management</strong></h3>
+      </div>
+      <div class="usecase-right">
+        <p>
+          <strong>
+            Monitor supplier behaviour beyond price and contracts.
+            Identify early performance drift, communication gaps,
+            and emerging delivery risks before escalation.
+          </strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- USE CASE ROW 2 -->
+    <div class="usecase-row">
+      <div class="usecase-left">
+        <h3 class="usecase-title"><strong>Quality & Operations Teams</strong></h3>
+      </div>
+      <div class="usecase-right">
+        <p>
+          <strong>
+            Detect supplier-driven quality variation early.
+            Link defects, NCRs, and corrective actions directly
+            to supplier patterns instead of reacting after failures.
+          </strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- USE CASE ROW 3 -->
+    <div class="usecase-row">
+      <div class="usecase-left">
+        <h3 class="usecase-title"><strong>Supply Chain & Logistics Leaders</strong></h3>
+      </div>
+      <div class="usecase-right">
+        <p>
+          <strong>
+            Separate logistics issues from supplier-origin risks.
+            Improve OTIF performance, reduce inbound disruptions,
+            and maintain flow across multi-supplier networks.
+          </strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- USE CASE ROW 4 -->
+    <div class="usecase-row">
+      <div class="usecase-left">
+        <h3 class="usecase-title"><strong>Risk, Compliance & Governance</strong></h3>
+      </div>
+      <div class="usecase-right">
+        <p>
+          <strong>
+            Maintain audit-ready supplier oversight.
+            Track recurring issues, early compliance signals,
+            and corrective effectiveness with clear evidence.
+          </strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- CLOSING -->
+    <p class="usecases-outro">
+      <strong>
+        Supplier Intelligence enables teams to act
+        <span class="highlight">before disruption becomes unavoidable.</span>
+      </strong>
+    </p>
+
+  </div>
+
+</section>
+
+<style>
+/* ================= USE CASES : SPLIT MODEL ================= */
+
+.usecases-split{
+  padding:110px 7%;
+  background:#ffffff;
+}
+
+.usecases-inner{
+  max-width:1000px;
+  margin:0 auto;
+}
+
+/* TAG */
+.usecases-tag{
+  display:inline-block;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--blue);
+  margin-bottom:14px;
+}
+
+/* TITLE */
+.usecases-title{
+  font-size:42px;
+  font-weight:900;
+  line-height:1.15;
+  color:var(--dark);
+  margin-bottom:54px;
+}
+
+.usecases-title .highlight{
+  color:var(--yellow);
+}
+
+/* ROW */
+.usecase-row{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:36px;
+  padding:28px 0;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.usecase-row:last-child{
+  border-bottom:none;
+}
+
+/* ================= H3 WITH TRAVELLING LINE ================= */
+.usecase-title{
+  position:relative;
+  font-size:18px;
+  font-weight:900;
+  color:var(--yellow);
+  padding-bottom:10px;
+  overflow:hidden;
+}
+
+/* BASE LINE */
+.usecase-title::before{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:rgba(245,196,0,0.25);
+}
+
+/* TRAVELLING LIGHT */
+.usecase-title::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:-40%;
+  width:40%;
+  height:2px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    var(--yellow),
+    transparent
+  );
+  animation:travelLine 3.2s infinite ease-in-out;
+}
+
+/* RIGHT TEXT */
+.usecase-right p{
+  font-size:17px;
+  line-height:1.75;
+  color:var(--text);
+  max-width:720px;
+}
+
+/* OUTRO */
+.usecases-outro{
+  margin-top:44px;
+  font-size:18px;
+  color:var(--dark);
+}
+
+.usecases-outro .highlight{
+  color:var(--yellow);
+}
+
+/* ================= ANIMATION ================= */
+@keyframes travelLine{
+  0%{ left:-40%; }
+  50%{ left:100%; }
+  100%{ left:100%; }
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+
+  .usecases-split{
+    padding:90px 6%;
+  }
+
+  .usecases-title{
+    font-size:34px;
+    margin-bottom:38px;
+  }
+
+  .usecase-row{
+    grid-template-columns:1fr;
+    gap:12px;
+    padding:22px 0;
+  }
+
+  .usecase-title{
+    font-size:17px;
+  }
+
+  .usecase-right p{
+    font-size:16px;
+  }
+
+}
+</style>
+
+<script>
+console.log("Use Cases model enhanced: yellow H3 + travelling glow line");
+</script>
+
+<!-- ================= FOUNDER SECTION ================= -->
+<section class="founder-pro" id="founder">
+
+  <div class="founder-wrap">
+
+    <span class="founder-eyebrow"><strong>FOUNDER</strong></span>
+
+    <h2 class="founder-heading">
+      <strong>Built From</strong> <span><strong>Operational Reality</strong></span><br>
+      <strong>Not Assumptions</strong>
+    </h2>
+
+    <p class="founder-intro">
+      <strong>Supplier Intelligence</strong> is founded by
+      <strong>Umamaheswar Reddy</strong>, with a clear focus on solving
+      <strong>real supplier risk problems</strong> faced by
+      <strong>SMEs and growing organisations</strong>.
+    </p>
+
+    <!-- CONTENT -->
+    <div class="founder-content">
+
+      <!-- LEFT -->
+      <div class="founder-left">
+        <h3><strong>Founder Background</strong></h3>
+
+        <p>
+          <strong>Umamaheswar Reddy</strong> has worked closely with
+          <strong>supplier operations, procurement workflows,
+          quality monitoring, and process-driven environments</strong>.
+        </p>
+
+        <p>
+          Through hands-on exposure, he observed that
+          <strong>supplier failures were rarely sudden</strong>.
+          Instead, they were preceded by
+          <strong>early behavioural signals</strong> that went unnoticed.
+        </p>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="founder-divider"></div>
+
+      <!-- RIGHT -->
+      <div class="founder-right">
+        <h3><strong>Why Supplier Intelligence</strong></h3>
+
+        <p>
+          <strong>Supplier Intelligence</strong> was created to bridge the gap
+          between <strong>raw supplier data</strong> and
+          <strong>early decision-making</strong>.
+        </p>
+
+        <ul class="founder-points">
+          <li>
+            <span class="dot"></span>
+            <strong>Early supplier risk detection</strong> before KPIs fail
+          </li>
+          <li>
+            <span class="dot"></span>
+            <strong>Explainable insights</strong>, not black-box scores
+          </li>
+          <li>
+            <span class="dot"></span>
+            <strong>Practical intelligence</strong> designed for real teams
+          </li>
+          <li>
+            <span class="dot"></span>
+            <strong>Governance-ready signals</strong> for audits and compliance
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- COMPANY STATEMENT -->
+    <p class="founder-close">
+      <strong>Supplier Intelligence</strong> is built to help organisations
+      <strong>see supplier risk earlier</strong>,
+      <strong>act with confidence</strong>,
+      and <strong>prevent disruption before it escalates</strong>.
+    </p>
+
+  </div>
+</section>
+
+<style>
+/* ================= FOUNDER – CLEAN PRO ================= */
+
+.founder-pro{
+  padding:110px 7%;
+}
+
+.founder-wrap{
+  max-width:1100px;
+  margin:0 auto;
+}
+
+/* Eyebrow */
+.founder-eyebrow{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--blue);
+}
+
+/* Heading */
+.founder-heading{
+  font-size:44px;
+  line-height:1.15;
+  margin:12px 0 22px;
+}
+.founder-heading span{
+  color:var(--yellow);
+}
+
+/* Intro */
+.founder-intro{
+  font-size:18px;
+  line-height:1.75;
+  max-width:900px;
+  margin-bottom:56px;
+}
+
+/* Layout */
+.founder-content{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:40px;
+}
+
+/* Divider */
+.founder-divider{
+  width:2px;
+  background:linear-gradient(
+    180deg,
+    transparent,
+    var(--yellow),
+    transparent
+  );
+}
+
+/* Headings */
+.founder-left h3,
+.founder-right h3{
+  font-size:20px;
+  margin-bottom:16px;
+}
+
+/* Text */
+.founder-left p,
+.founder-right p{
+  font-size:16.6px;
+  line-height:1.7;
+  margin-bottom:14px;
+}
+
+/* Points */
+.founder-points{
+  list-style:none;
+  padding:0;
+}
+.founder-points li{
+  position:relative;
+  padding-left:22px;
+  margin-bottom:14px;
+  font-size:16.4px;
+}
+.founder-points .dot{
+  position:absolute;
+  left:0;
+  top:7px;
+  width:8px;
+  height:8px;
+  background:var(--yellow);
+  border:2px solid #000;
+  border-radius:50%;
+}
+
+/* Closing */
+.founder-close{
+  margin-top:52px;
+  font-size:18.5px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .founder-heading{font-size:34px;}
+  .founder-content{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+  .founder-divider{
+    width:100%;
+    height:2px;
+  }
+}
+</style>
+
+<script>
+console.log("Founder section loaded – clean pro version");
+</script>
+
+<!-- ================= CONTACT : PREMIUM DEMO ================= -->
+<section class="contact-pro" id="contact">
+
+  <div class="contact-overlay"></div>
+
+  <div class="contact-wrap">
+
+    <span class="contact-eyebrow"><strong>REQUEST A DEMO</strong></span>
+
+    <h2 class="contact-title">
+      Experience <strong>Supplier Intelligence</strong><br>
+      <span>Before Supplier Risk Becomes a Business Issue</span>
+    </h2>
+
+    <p class="contact-desc">
+      <strong>
+        See how Supplier Intelligence reveals early behavioural risk,
+        explains every alert with evidence, and helps teams act
+        before quality, delivery, or compliance failures occur.
+      </strong>
+    </p>
+
+    <!-- SINGLE CTA -->
+    <a
+      class="contact-btn"
+      href="mailto:Peddareddy10992@gmail.com
+      ?subject=Supplier%20Intelligence%20-%20Demo%20Request
+      &body=Hello%20Supplier%20Intelligence%20Team,%0D%0A%0D%0A
+      I%20would%20like%20to%20request%20a%20demo%20of%20the%20Supplier%20Intelligence%20platform.%0D%0A
+      Please%20share%20available%20time%20slots%20and%20next%20steps.%0D%0A%0D%0A
+      Company%20Name:%0D%0A
+      Role:%0D%0A
+      Use%20Case:%0D%0A%0D%0A
+      Regards,"
+    >
+      Request a Demo
+    </a>
+
+  </div>
+</section>
+
+<style>
+/* ================= CONTACT PRO ================= */
+
+.contact-pro{
+  position:relative;
+  padding:160px 7%;
+  text-align:center;
+  color:#ffffff;
+
+  background:
+    url("https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=2000&q=80")
+    center/cover no-repeat;
+}
+
+/* Dark overlay */
+.contact-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(11,45,74,0.92),
+    rgba(31,94,140,0.92)
+  );
+}
+
+/* Wrapper */
+.contact-wrap{
+  position:relative;
+  max-width:920px;
+  margin:0 auto;
+  z-index:2;
+}
+
+/* Eyebrow */
+.contact-eyebrow{
+  display:inline-block;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--yellow);
+  margin-bottom:20px;
+}
+
+/* Title */
+.contact-title{
+  font-size:48px;
+  font-weight:900;
+  line-height:1.15;
+  margin-bottom:26px;
+}
+
+.contact-title span{
+  display:block;
+  margin-top:8px;
+  color:var(--yellow);
+}
+
+/* Description */
+.contact-desc{
+  font-size:18.5px;
+  line-height:1.8;
+  max-width:760px;
+  margin:0 auto 54px;
+  color:#f1f5f9;
+}
+
+/* ================= BUTTON ================= */
+.contact-btn{
+  position:relative;
+  display:inline-block;
+  padding:18px 68px;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.4px;
+
+  background:var(--yellow);
+  color:#0f172a;
+  border:2px solid #000;
+  border-radius:12px;
+
+  box-shadow:
+    0 18px 48px rgba(0,0,0,0.45);
+
+  overflow:hidden;
+  transition:all .2s ease;
+}
+
+/* Travelling shine */
+.contact-btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:120%;
+  height:100%;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.85),
+    transparent
+  );
+  animation:shineMove 3s infinite;
+}
+
+@keyframes shineMove{
+  0%{ left:-120%; }
+  45%{ left:120%; }
+  100%{ left:120%; }
+}
+
+/* Hover */
+.contact-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:
+    0 0 36px rgba(245,196,0,1),
+    0 28px 72px rgba(0,0,0,0.6);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .contact-pro{
+    padding:120px 6%;
+  }
+
+  .contact-title{
+    font-size:34px;
+  }
+
+  .contact-desc{
+    font-size:17px;
+  }
+
+  .contact-btn{
+    width:100%;
+    padding:18px 0;
+  }
+}
+</style>
+
+<footer>
+  © 2026 Supplier Intelligence · Confidential
+</footer>
+
+<script>
+const toggle=document.getElementById("menuToggle");
+const menu=document.getElementById("mobileMenu");
+
+toggle.onclick=()=>menu.classList.toggle("active");
+menu.querySelectorAll("a").forEach(a=>{
+  a.onclick=()=>menu.classList.remove("active");
+});
+</script>
+
+</body>
+</html>
