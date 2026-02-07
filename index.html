@@ -58,7 +58,7 @@ nav{
   border-radius:20px;
   font-size:14px;
   font-weight:700;
-  color:#fff;
+  color:#F5C400;
 }
 .nav-links a.active{
   background:var(--yellow);
@@ -116,22 +116,22 @@ nav{
   .mobile-trigger{display:flex}
 }
 
-/* ================= HERO ================= */
+
+/* ================= HERO (CENTER ONLY) ================= */
 .hero{
-  min-height:100vh;
+  min-height:85vh;
   padding:140px 7% 80px;
   background:
     linear-gradient(180deg,rgba(11,45,74,.95),rgba(31,94,140,.95)),
     url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80");
   background-size:cover;
   background-position:center;
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:60px;
+  display:flex;
   align-items:center;
+  justify-content:center;
+  text-align:center;
 }
 
-/* LEFT */
 .hero h1{
   font-size:36px;
   font-weight:900;
@@ -143,12 +143,14 @@ nav{
   color:var(--yellow);
   margin-top:10px;
 }
+
 .hero p{
-  margin:22px 0 36px;
+  margin:22px auto 36px;
   font-size:18px;
   color:#e5e7eb;
-  max-width:520px;
+  max-width:560px;
 }
+
 .hero a{
   display:inline-block;
   background:var(--yellow);
@@ -157,25 +159,53 @@ nav{
   padding:14px 36px;
   border-radius:10px;
 }
-
-/* RIGHT IMAGE */
-.hero-image{
+/* ================= HERO PROCESS CHAIN ================= */
+.hero-chain{
+  margin-top:50px;
   display:flex;
+  align-items:center;
   justify-content:center;
-}
-.hero-image img{
-  width:100%;
-  max-width:420px;
-  filter:drop-shadow(0 30px 80px rgba(0,0,0,.4));
+  gap:22px;
+  flex-wrap:wrap;
 }
 
-/* MOBILE HERO */
+.chain-box{
+  max-width:220px;
+  text-align:center;
+}
+
+.chain-box h4{
+  font-size:15px;
+  font-weight:900;
+  color:var(--yellow);
+  margin-bottom:6px;
+}
+
+.chain-box p{
+  font-size:14.5px;
+  color:#e5e7eb;
+  line-height:1.6;
+}
+
+.chain-arrow{
+  font-size:26px;
+  font-weight:900;
+  color:rgba(245,196,0,0.7);
+}
+
+/* MOBILE */
 @media(max-width:900px){
-  .hero{
-    grid-template-columns:1fr;
-    text-align:center;
+  .hero-chain{
+    flex-direction:column;
   }
-  .hero p{margin-left:auto;margin-right:auto}
+  .chain-arrow{
+    transform:rotate(90deg);
+  }
+}
+/* ================= MOBILE TUNING ================= */
+@media(max-width:600px){
+  .hero h1{font-size:30px}
+  .hero p{font-size:16px}
 }
 </style>
 </head>
@@ -189,6 +219,8 @@ nav{
   <div class="nav-links">
     <a href="#home" class="active">Home</a>
     <a href="#about">About</a>
+    <a href="#problem">Problem</a>
+    <a href="#why">Why</a>
     <a href="#solution">Solution</a>
     <a href="#usecases">Use Cases</a>
     <a href="#founder">Founder</a>
@@ -207,12 +239,15 @@ nav{
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <a href="#home" class="active">Home</a>
-  <a href="#about">About</a>
-  <a href="#solution">Solution</a>
-  <a href="#usecases">Use Cases</a>
-  <a href="#founder">Founder</a>
-  <a href="#contact">Contact</a>
+    <a href="#about">About</a>
+    <a href="#problem">Problem</a>
+    <a href="#why">Why</a>
+    <a href="#solution">Solution</a>
+    <a href="#usecases">Use Cases</a>
+    <a href="#founder">Founder</a>
+    <a href="#contact">Contact</a>
 </div>
+
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -221,15 +256,36 @@ nav{
       Supplier Risk Doesn’t Happen Overnight
       <span>It Builds Silently Before It Disrupts Operations</span>
     </h1>
+
     <p>
       <strong>Supplier Intelligence</strong> detects behavioural risk early,
       helping teams act before quality, delivery, or compliance fails.
     </p>
-    <a href="#contact">Request a Demo</a>
-  </div>
 
-  <div class="hero-image">
-    <img src="https://cdn-icons-png.flaticon.com/512/2906/2906274.png" alt="Supplier Intelligence">
+    
+
+    <!-- 🔗 PROCESS CHAIN (NEW ADDITION) -->
+    <div class="hero-chain">
+      <div class="chain-box">
+        <h4>Early Behaviour Signals</h4>
+        <p>Detect supplier drift before KPIs, audits, or SLAs fail</p>
+      </div>
+
+      <span class="chain-arrow">→</span>
+
+      <div class="chain-box">
+        <h4>Explainable Risk Insights</h4>
+        <p>Every alert backed by data, evidence, and context</p>
+      </div>
+
+      <span class="chain-arrow">→</span>
+
+      <div class="chain-box">
+        <h4>Preventive Action</h4>
+        <p>Teams act early before disruption reaches operations</p>
+      </div>
+    </div>
+<a href="#contact">Request a Demo</a>
   </div>
 </section>
 
@@ -571,7 +627,7 @@ window.addEventListener('scroll',()=>{
         <h4>Signals Appear Early</h4>
         <p>
           <strong>
-            Small deviations begin —
+            Small deviations begin
             delayed responses, minor quality variance,
             early delivery instability.
           </strong>
@@ -611,7 +667,7 @@ window.addEventListener('scroll',()=>{
         <h4>Operational Impact</h4>
         <p>
           <strong>
-            Teams enter reactive mode —
+            Teams enter reactive mode
             penalties, rework, customer dissatisfaction,
             and reputational damage follow.
           </strong>
@@ -841,7 +897,7 @@ document.querySelectorAll('.risk-node').forEach((card,i)=>{
     <p class="solution-intro">
       <strong>
         Supplier Intelligence converts fragmented operational data into
-        explainable early warnings and governed actions — before disruption,
+        explainable early warnings and governed actions before disruption,
         penalties, or failures occur.
       </strong>
     </p>
@@ -1073,16 +1129,37 @@ document.querySelectorAll('.risk-node').forEach((card,i)=>{
   text-shadow:0 0 16px rgba(245,196,0,.4);
 }
 
-/* ================= MOBILE ================= */
-@media(max-width:900px){
-  .big-title{ font-size:38px; }
-  .solution-flow{
-    flex-direction:column;
-    gap:36px;
+/* ================= MOBILE FRIENDLY ================= */
+@media (max-width: 900px){
+
+  /* Title scaling */
+  .big-title{
+    font-size:34px;          /* readable, not oversized */
+    line-height:1.25;
+    text-align:center;
   }
+
+  /* Flow layout */
+  .solution-flow{
+    display:flex;
+    flex-direction:column;  /* stack vertically */
+    align-items:center;
+    gap:32px;
+  }
+
+  /* Flow items full width */
+  .flow-step{
+    width:100%;
+    max-width:420px;
+    text-align:center;
+  }
+
+  /* Arrow rotates and centers */
   .flow-arrow{
     transform:rotate(90deg);
-    margin:0 auto;
+    margin:8px auto;
+    font-size:26px;
+    opacity:0.7;
   }
 }
 </style>
@@ -1729,137 +1806,196 @@ console.log("Use Cases model enhanced: yellow H3 + travelling glow line");
 console.log("Founder section loaded – clean pro version");
 </script>
 
-<!-- ================= CONTACT : PREMIUM DEMO ================= -->
-<section class="contact-pro" id="contact">
+<!-- ================= CONTACT : PRO PREMIUM ================= -->
+<section class="contact-ultra" id="contact">
 
+  <!-- Background overlay -->
   <div class="contact-overlay"></div>
 
-  <div class="contact-wrap">
+  <div class="contact-container">
 
-    <span class="contact-eyebrow"><strong>REQUEST A DEMO</strong></span>
+    <!-- LEFT CONTENT -->
+    <div class="contact-left">
+      <span class="contact-eyebrow"><strong>CONTACT US</strong></span>
 
-    <h2 class="contact-title">
-      Experience <strong>Supplier Intelligence</strong><br>
-      <span>Before Supplier Risk Becomes a Business Issue</span>
-    </h2>
+      <h2 class="contact-title">
+        Start Seeing <strong>Supplier Risk Early</strong>
+        <span class="contact-sub">
+         <strong> Before Disruption Impacts Your Business</strong>
+        </span>
+      </h2>
 
-    <p class="contact-desc">
-      <strong>
-        See how Supplier Intelligence reveals early behavioural risk,
-        explains every alert with evidence, and helps teams act
-        before quality, delivery, or compliance failures occur.
-      </strong>
-    </p>
+      <p class="contact-text">
+        <strong>Supplier Intelligence helps teams detect supplier
+        behaviour drift before it turns into quality failures,
+        delivery delays, or compliance issues.</strong>
+      </p>
 
-    <!-- SINGLE CTA -->
-    <a
-      class="contact-btn"
-      href="mailto:Peddareddy10992@gmail.com
-      ?subject=Supplier%20Intelligence%20-%20Demo%20Request
-      &body=Hello%20Supplier%20Intelligence%20Team,%0D%0A%0D%0A
-      I%20would%20like%20to%20request%20a%20demo%20of%20the%20Supplier%20Intelligence%20platform.%0D%0A
-      Please%20share%20available%20time%20slots%20and%20next%20steps.%0D%0A%0D%0A
-      Company%20Name:%0D%0A
-      Role:%0D%0A
-      Use%20Case:%0D%0A%0D%0A
-      Regards,"
-    >
-      Request a Demo
-    </a>
+      <div class="contact-highlights">
+        <p><strong>✔ Early-warning risk signals</strong></p>
+        <p><strong>✔ Explainable & trusted insights</strong></p>
+        <p><strong>✔ Built for operational decision-makers</strong></p>
+      </div>
+    </div>
+
+    <!-- RIGHT ACTION -->
+    <div class="contact-right">
+
+      <div class="contact-box">
+        <h3><strong>Request a Demo</strong></h3>
+        <p>
+          Click below to email us directly.  
+          We’ll respond with a walkthrough tailored to your needs.
+        </p>
+
+        <!-- EMAIL BUTTON -->
+        <a 
+          class="contact-btn"
+          href="mailto:contact@supplierintelligence.com
+          ?subject=Demo Request – Supplier Intelligence
+          &body=Hello Supplier Intelligence Team,%0D%0A%0D%0A
+          I would like to request a demo to understand how Supplier Intelligence
+          can help identify early supplier risk.%0D%0A%0D%0A
+          Company Name:%0D%0A
+          Role:%0D%0A
+          Key Supplier Challenges:%0D%0A%0D%0A
+          Looking forward to hearing from you.%0D%0A
+          Regards,"
+        >
+          Contact via Email
+          <span></span>
+        </a>
+
+      </div>
+
+    </div>
 
   </div>
 </section>
 
 <style>
-/* ================= CONTACT PRO ================= */
-
-.contact-pro{
+/* ================= CONTACT ULTRA ================= */
+.contact-ultra{
   position:relative;
-  padding:160px 7%;
-  text-align:center;
-  color:#ffffff;
-
+  padding:140px 7%;
   background:
-    url("https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=2000&q=80")
-    center/cover no-repeat;
+    linear-gradient(
+      rgba(11,45,74,0.92),
+      rgba(11,45,74,0.92)
+    ),
+    url("https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=2000&q=80");
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
 }
 
-/* Dark overlay */
+/* Overlay texture */
 .contact-overlay{
   position:absolute;
   inset:0;
-  background:linear-gradient(
-    180deg,
-    rgba(11,45,74,0.92),
-    rgba(31,94,140,0.92)
-  );
+  background:
+    radial-gradient(circle at top left, rgba(245,196,0,0.18), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(31,94,140,0.25), transparent 60%);
+  z-index:0;
 }
 
-/* Wrapper */
-.contact-wrap{
+.contact-container{
   position:relative;
-  max-width:920px;
+  max-width:1200px;
   margin:0 auto;
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:80px;
+  align-items:center;
   z-index:2;
 }
 
-/* Eyebrow */
+/* LEFT */
 .contact-eyebrow{
-  display:inline-block;
   font-size:12px;
   font-weight:900;
   letter-spacing:2px;
   color:var(--yellow);
-  margin-bottom:20px;
 }
 
-/* Title */
 .contact-title{
-  font-size:48px;
+  margin:18px 0 22px;
+  font-size:42px;
   font-weight:900;
   line-height:1.15;
-  margin-bottom:26px;
+  color:#ffffff;
 }
 
-.contact-title span{
-  display:block;
-  margin-top:8px;
+.contact-title strong{
   color:var(--yellow);
 }
 
-/* Description */
-.contact-desc{
-  font-size:18.5px;
-  line-height:1.8;
-  max-width:760px;
-  margin:0 auto 54px;
-  color:#f1f5f9;
+.contact-sub{
+  display:block;
+  font-size:24px;
+  font-weight:700;
+  color:#cbd5e1;
+  margin-top:12px;
 }
 
-/* ================= BUTTON ================= */
+.contact-text{
+  font-size:17.5px;
+  line-height:1.7;
+  color:#e5e7eb;
+  max-width:520px;
+  margin-bottom:28px;
+}
+
+.contact-highlights p{
+  font-size:15.5px;
+  margin-bottom:10px;
+  color:#f8fafc;
+}
+
+/* RIGHT BOX */
+.contact-box{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  border-radius:22px;
+  border:2px solid #000;
+  padding:46px 38px;
+  box-shadow:
+    inset 0 0 0 1px rgba(245,196,0,0.25),
+    0 40px 120px rgba(2,6,23,0.6);
+  text-align:center;
+}
+
+.contact-box h3{
+  font-size:22px;
+  font-weight:900;
+  color:#F5C400;
+  margin-bottom:14px;
+}
+
+.contact-box p{
+  font-size:15.5px;
+  line-height:1.6;
+  color:#e5e7eb;
+  margin-bottom:28px;
+}
+
+/* BUTTON */
 .contact-btn{
   position:relative;
   display:inline-block;
-  padding:18px 68px;
+  padding:16px 46px;
+  border-radius:12px;
+  border:2px solid #000;
+  background:var(--yellow);
+  color:#0b2d4a;
   font-size:15px;
   font-weight:900;
-  letter-spacing:.4px;
-
-  background:var(--yellow);
-  color:#0f172a;
-  border:2px solid #000;
-  border-radius:12px;
-
-  box-shadow:
-    0 18px 48px rgba(0,0,0,0.45);
-
   overflow:hidden;
-  transition:all .2s ease;
+  box-shadow:0 14px 36px rgba(0,0,0,0.45);
 }
 
-/* Travelling shine */
-.contact-btn::before{
-  content:"";
+/* travelling light */
+.contact-btn span{
   position:absolute;
   top:0;
   left:-120%;
@@ -1868,49 +2004,79 @@ console.log("Founder section loaded – clean pro version");
   background:linear-gradient(
     120deg,
     transparent,
-    rgba(255,255,255,0.85),
+    rgba(255,255,255,0.7),
     transparent
   );
-  animation:shineMove 3s infinite;
+  animation:travel 3s infinite;
 }
 
-@keyframes shineMove{
-  0%{ left:-120%; }
-  45%{ left:120%; }
-  100%{ left:120%; }
+@keyframes travel{
+  0%{left:-120%}
+  50%{left:120%}
+  100%{left:120%}
 }
 
-/* Hover */
 .contact-btn:hover{
-  transform:translateY(-2px);
   box-shadow:
-    0 0 36px rgba(245,196,0,1),
-    0 28px 72px rgba(0,0,0,0.6);
+    0 0 30px rgba(245,196,0,1),
+    0 30px 70px rgba(0,0,0,0.6);
 }
 
-/* ================= MOBILE ================= */
+/* MOBILE */
 @media(max-width:900px){
-  .contact-pro{
-    padding:120px 6%;
+  .contact-container{
+    grid-template-columns:1fr;
+    gap:60px;
   }
 
   .contact-title{
     font-size:34px;
   }
 
-  .contact-desc{
-    font-size:17px;
-  }
-
-  .contact-btn{
-    width:100%;
-    padding:18px 0;
+  .contact-sub{
+    font-size:20px;
   }
 }
-</style>
+/* ================= FOOTER ================= */
+.site-footer{
+  background:var(--yellow);
+  padding:22px 7%;
+  text-align:center;
+}
 
-<footer>
-  © 2026 Supplier Intelligence · Confidential
+.footer-inner{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  font-size:14px;
+  font-weight:700;
+  color:#0b2d4a;
+}
+
+.footer-inner strong{
+  font-weight:900;
+}
+
+.footer-divider{
+  opacity:0.6;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .footer-inner{
+    flex-direction:column;
+    gap:6px;
+  }
+}
+
+</style>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 <strong>Supplier Intelligence</strong></span>
+    <span class="footer-divider">•</span>
+    <span>Confidential</span>
+  </div>
 </footer>
 
 <script>
